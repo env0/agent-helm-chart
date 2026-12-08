@@ -108,8 +108,20 @@ spec:
               command: [ "/bin/sh", "-c" ]
               args:
                 # update-ca-certificates must be called before node starts
+              {{- if .Values.strictSecurityContext }}
+                # The agent shares its uid with customer commands, so it runs from the node copy that uid cannot read (ATL-829); an older image without it keeps node
+                - update-ca-certificates;
+                  if [ -x /usr/local/libexec/env0/agent-node ]; then exec /usr/local/libexec/env0/agent-node --enable-source-maps --disable-sigusr1 start-agent.js; fi;
+                  node --enable-source-maps start-agent.js;
+              {{- else if (eq (include "env0-agent.isSelfHosted" .) "true") }}
+                # Self-hosted keeps the sudo rule from before ATH-1533, which allows pip; the image default does not, so SaaS stays without it; an older image without the file, or a pod that cannot write the rule, keeps the image rule
+                - if [ -f /etc/env0/sudoers-self-hosted ]; then install -m 0440 /etc/env0/sudoers-self-hosted /etc/sudoers.d/wheel || echo "Could not install the self-hosted sudo rule, keeping the image rule" >&2; fi;
+                  update-ca-certificates;
+                  node --enable-source-maps start-agent.js;
+              {{- else }}
                 - update-ca-certificates;
                   node --enable-source-maps start-agent.js;
+              {{- end }}
               volumeMounts:
               {{- if (eq (include "env0-agent.shouldUsePVC" .) "true") }}
                 - name: env0-state-volume
