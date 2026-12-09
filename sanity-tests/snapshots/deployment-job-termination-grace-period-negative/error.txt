@@ -1,0 +1,3 @@
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+env0-agent:
+- at '/deploymentJobTerminationGracePeriodSeconds': minimum: got -1, want 0

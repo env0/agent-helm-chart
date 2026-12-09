@@ -1,0 +1,2 @@
+agentAccessToken: "env0agent_secret-id_secret-value"
+deploymentJobTerminationGracePeriodSeconds: 3600

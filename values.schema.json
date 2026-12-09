@@ -64,6 +64,11 @@
       "description": "Whether the env0 deployment pods mount a K8s service account token. Defaults to the service account setting for self-hosted agents. Set to false unless the deployment needs the token, for example for Vault Kubernetes authentication or in-cluster Kubernetes access. When false, a pod cannot label itself, so deployments wait for a task while agent-trigger cannot patch the labels of jobs and pods, for example when an admission webhook rejects the patch",
       "type": "boolean"
     },
+    "deploymentJobTerminationGracePeriodSeconds": {
+      "description": "The seconds a deployment pod has to finish after Kubernetes asks it to stop, for example when a node is drained. When this time ends, Kubernetes kills the pod and a deployment that still runs fails. Set it above your longest deployment (default: 18000)",
+      "type": "integer",
+      "minimum": 0
+    },
     "storageClassName": {
       "description": "An optional K8s storage class name for the PVC",
       "type": "string"

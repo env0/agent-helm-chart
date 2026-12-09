@@ -314,7 +314,7 @@ spec:
                 - name: ENV0_BLOCK_DESTROY_AND_TASK_COMMANDS
                   value: {{ .Values.env0BlockDestroyAndTaskCommands | quote }}
                 {{ end }}
-          terminationGracePeriodSeconds: 18000
+          terminationGracePeriodSeconds: {{ ternary .Values.deploymentJobTerminationGracePeriodSeconds 18000 (hasKey .Values "deploymentJobTerminationGracePeriodSeconds") | int }}
           restartPolicy: Never
           {{- include "env0-agent.tolerations" (ternary .Values.tolerations .Values.deploymentTolerations (empty .Values.deploymentTolerations)) | nindent 10 -}}
           {{- include "env0-agent.affinity" (ternary .Values.affinity .Values.deploymentAffinity (empty .Values.deploymentAffinity)) | nindent 10 -}}
