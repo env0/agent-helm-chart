@@ -48,3 +48,57 @@ spec:
   ingress:
     - {}
   {{ end }}
+{{- with .Values.deploymentEgressPolicy }}
+{{- if .enabled }}
+---
+# Policy 4: agent-deployment egress - allow all but deniedCidrs, plus DNS, agent-trigger and HTTPS to allowedHttpsCidrs
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: agent-deployment-egress
+  namespace: {{ $.Release.Namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      env0: agent-deployment
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            {{- with .deniedCidrs }}
+            except:
+              {{- toYaml . | nindent 14 }}
+            {{- end }}
+    {{- with .dnsServerIp }}
+    - to:
+        - ipBlock:
+            cidr: {{ . }}/32
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    {{- end }}
+    - to:
+        - podSelector:
+            matchLabels:
+              env0: agent-trigger
+      ports:
+        - protocol: TCP
+          port: 3000
+        - protocol: TCP
+          port: 80
+    {{- with .allowedHttpsCidrs }}
+    - to:
+      {{- range . }}
+        - ipBlock:
+            cidr: {{ . }}
+      {{- end }}
+      ports:
+        - protocol: TCP
+          port: 443
+    {{- end }}
+{{- end }}
+{{- end }}

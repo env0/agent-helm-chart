@@ -1,0 +1,5 @@
+agentAccessToken: "env0agent_secret-id_secret-value"
+deploymentEgressPolicy:
+  enabled: true
+  blockedCidrs:
+    - 10.0.0.0/8

@@ -69,3 +69,13 @@ providerInstallation:
       - "*/*/*"
     exclude:
       - "registry.terraform.io/hashicorp/*"
+
+deploymentEgressPolicy:
+  enabled: true
+  deniedCidrs:
+    - 172.16.0.0/16
+    - 10.100.0.0/16
+  dnsServerIp: 10.100.0.10
+  allowedHttpsCidrs:
+    - 172.16.1.10/32
+    - 172.16.17.10/32

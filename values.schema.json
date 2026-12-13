@@ -240,6 +240,31 @@
       "description": "Kubernetes affinity for deployment pods, This will override the default affinity for deployment pods",
       "type": "object"
     },
+    "deploymentEgressPolicy": {
+      "description": "NetworkPolicy that limits where deployment pods can connect to. The DNS rule and denying the Service CIDR need a CNI that checks policy before kube-proxy translates ClusterIPs, such as the AWS VPC CNI; on Calico or Cilium, deny the pod CIDR and allow DNS another way. With deploymentJobAutomountServiceAccountToken on (the self-hosted default), deployment code can remove its own env0: agent-deployment label and leave the policy",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Create the egress NetworkPolicy for deployment pods"
+        },
+        "deniedCidrs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "IP ranges deployment pods cannot connect to, for example the cluster VPC and Service CIDRs"
+        },
+        "dnsServerIp": {
+          "type": "string",
+          "description": "Cluster DNS IP that deployment pods can reach on port 53 when it is in deniedCidrs. Matches only if the CNI checks policy before kube-proxy translates the kube-dns ClusterIP"
+        },
+        "allowedHttpsCidrs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "IP ranges in deniedCidrs that deployment pods can reach on TCP port 443, for example the IPs of interface VPC endpoints"
+        }
+      },
+      "additionalProperties": false
+    },
 
     "customerAwsAccessKeyIdEncoded": {
       "description": "AWS access key used for SSM secret fetching, base64 encoded",
