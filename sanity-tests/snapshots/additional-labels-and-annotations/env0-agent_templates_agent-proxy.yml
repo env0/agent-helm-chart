@@ -63,6 +63,8 @@ spec:
               value: "prod"
             - name: IS_SELF_HOSTED_K8S
               value: "true"
+            - name: AGENT_WAKE_ENABLED
+              value: "true"
             - name: MAX_CONCURRENT_REQUESTS
               value: "500"
             

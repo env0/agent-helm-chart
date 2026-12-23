@@ -83,6 +83,9 @@ spec:
             - name: ENV0_STAGE
               value: "{{ include "env0-agent.stage" . }}"
             {{- include "env0-agent.isSelfHostedEnvVar" . | nindent 12 }}
+            - name: AGENT_WAKE_ENABLED
+              value: "{{ include "env0-agent.wakeEnabled" . }}"
+            {{- /* read by agent images built before January 2026 */}}
             - name: MAX_CONCURRENT_REQUESTS
               value: "{{ .Values.agentProxy.maxConcurrentRequests }}"
             {{- /* backward compat for pre-v5 agents */ -}}

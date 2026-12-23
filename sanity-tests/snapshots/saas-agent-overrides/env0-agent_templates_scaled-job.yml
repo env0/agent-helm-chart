@@ -123,7 +123,9 @@ spec:
                   value: "1.0.0"
                 
                 - name: ADDITIONAL_ENV_VARS
-                  value: '["ENV0_BINARY_CACHE_URL"]'
+                  value: '["ENV0_AGENT_AWS_REGION","ENV0_BINARY_CACHE_URL"]'
+                - name: ENV0_AGENT_AWS_REGION
+                  value: "us-east-1"
                 - name: ENV0_BINARY_CACHE_URL
                   value: "https://binary-mirror-prod.s3.us-east-1.amazonaws.com"
                 

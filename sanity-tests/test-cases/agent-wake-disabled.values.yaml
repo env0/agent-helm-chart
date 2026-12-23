@@ -1,0 +1,3 @@
+agentAccessToken: "env0agent_secret-id_secret-value"
+agentWake:
+  enabled: false

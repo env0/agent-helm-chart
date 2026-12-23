@@ -172,6 +172,7 @@ spec:
                 - name: ENV0_STAGE
                   value: "{{ include "env0-agent.stage" . }}"
                 {{- include "env0-agent.isSelfHostedEnvVar" . | nindent 16 }}
+                {{- /* read by agent images 5.7.2 and older */}}
                 - name: DEPLOYMENT_LOGS_LOG_LEVEL
                   value: "debug"
                 - name: ENV0_SERVICE_NAME

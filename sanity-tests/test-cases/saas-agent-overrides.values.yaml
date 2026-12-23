@@ -37,6 +37,7 @@ agentThrottling:
 
 podAdditionalEnvVars:
   ENV0_BINARY_CACHE_URL: "https://binary-mirror-prod.s3.us-east-1.amazonaws.com"
+  ENV0_AGENT_AWS_REGION: "us-east-1"
 
 agentAdditionalEnvVars:
   AGENT_TRIGGER_ENFORCE_JOB_TOKEN: "true"

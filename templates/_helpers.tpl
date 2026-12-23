@@ -23,6 +23,12 @@
 {{ end }}
 {{- end -}}
 
+{{- /* default true: Sprig's default treats an explicit false as empty */ -}}
+{{- define "env0-agent.wakeEnabled" -}}
+{{- $agentWake := .Values.agentWake | default dict -}}
+{{- if hasKey $agentWake "enabled" -}}{{ $agentWake.enabled }}{{- else -}}true{{- end -}}
+{{- end -}}
+
 {{- define "env0-agent.strict-security-context" }}
 {{- if .Values.strictSecurityContext }}
 securityContext:
@@ -64,6 +70,7 @@ securityContext:
 {{- define "env0-agent.version-env-vars" -}}
 - name: IMAGE_TAG
   value: {{ .Values.dockerImage | quote }}
+{{- /* read by agent images 5.7.2 and older */}}
 - name: RELEASE_VERSION
   value: {{ trimPrefix "v" .Chart.AppVersion | quote }}
 {{- end -}}

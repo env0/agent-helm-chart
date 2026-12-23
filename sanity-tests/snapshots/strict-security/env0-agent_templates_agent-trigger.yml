@@ -89,6 +89,8 @@ spec:
               value: "10"
             - name: DEPLOYMENT_POD_WARM_POOL_SIZE
               value: "0"
+            - name: AGENT_WAKE_ENABLED
+              value: "true"
             - name: TASKS_POLLING_INTERVAL
               value: "1000"
             - name: MAX_CONCURRENT_JOBS_PER_ORGANIZATION

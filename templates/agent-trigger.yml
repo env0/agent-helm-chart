@@ -90,6 +90,9 @@ spec:
               value: "{{ .Values.jobHistoryLimitSuccess }}"
             - name: DEPLOYMENT_POD_WARM_POOL_SIZE
               value: "{{ .Values.deploymentPodWarmPoolSize | default 0 }}"
+            - name: AGENT_WAKE_ENABLED
+              value: "{{ include "env0-agent.wakeEnabled" . }}"
+            {{- /* read by agent images 5.7.2 and older */}}
             - name: TASKS_POLLING_INTERVAL
               value: "{{ (.Values.agentThrottling | default dict).tasksPollingInterval | default 1000 }}"
             - name: MAX_CONCURRENT_JOBS_PER_ORGANIZATION

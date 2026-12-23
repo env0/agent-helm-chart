@@ -175,7 +175,7 @@
         },
         "maxConcurrentRequests": {
           "type": "integer",
-          "description": "Maximum number of concurrent requests each proxy instance can handle"
+          "description": "Maximum number of concurrent requests each proxy instance can handle. Only older agent images use it"
         },
         "limits": {
           "description": "Pod's limits",
@@ -204,6 +204,16 @@
         "maxOldSpaceSize": {
           "type": "integer",
           "description": "Node.js max old space size"
+        }
+      },
+      "type": "object"
+    },
+    "agentWake": {
+      "description": "Lets the agent open an outbound WebSocket to env0 to be told when work is waiting, so it polls less. When false the agent only polls",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Allow the wake connection. Defaults to true; env0 still decides per agent whether to offer it"
         }
       },
       "type": "object"

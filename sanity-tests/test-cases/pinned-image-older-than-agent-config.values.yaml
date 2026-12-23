@@ -1,0 +1,8 @@
+dockerImage: ghcr.io/env0/deployment-agent:5.7.2
+agentAccessToken: "env0agent_secret-id_secret-value"
+agentThrottling:
+  maxConcurrentJobsPerOrganization: 25
+  tasksPollingInterval: 3000
+agentProxy:
+  install: true
+  maxConcurrentRequests: 200
