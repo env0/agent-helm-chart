@@ -30,6 +30,29 @@ The chart rejects values that break either rule at install time, naming the valu
 
 `agentAccessToken` is the exception: the chart encodes it for you, so supply it as-is.
 
+## The state volume claim
+
+Unless you set a state encryption key, the chart creates the `env0-state-volume-claim` PersistentVolumeClaim. It holds
+working directory archives, and Terraform state for environments without a remote backend.
+
+The claim has the `helm.sh/resource-policy: keep` annotation. Helm leaves it in the cluster when you uninstall the
+chart, or when you upgrade to values that no longer use it.
+
+- The upgrade does not copy its contents to the new storage. Migrate your state before you switch storage.
+- The annotation protects the claim only after an install or upgrade has applied it. Upgrade the chart first, and change
+  the storage settings in a later upgrade.
+- While the claim exists, installing the chart in the same namespace under another release name fails. Use the same
+  release name, or delete the claim.
+- A reinstall reuses the claim. It fails if you set another storage class or volume, or a smaller size, until you delete
+  the claim.
+- With Helm 3, `helm rollback` from a revision without the claim to a revision with it fails while the claim exists.
+  Run `helm upgrade` with the old values instead.
+- To delete it, once you no longer need its contents:
+
+```bash
+kubectl delete pvc env0-state-volume-claim --namespace <namespace>
+```
+
 ## Installation
 
 Follow [this guide](https://docs.env0.com/docs/self-hosted-kubernetes-agent#installation) for more information on how to install env0's chart.
